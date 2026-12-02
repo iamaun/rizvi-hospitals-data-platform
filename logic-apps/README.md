@@ -1,6 +1,6 @@
 # Run-status email with Azure Logic Apps
 
-The ADF caller is included in `adf/pipeline/PL_SEND_EMAIL.json`. The original deployed Logic App definition is not available in the source repositories. This folder provides its matching request contract and reference designer instructions; it is not a fabricated export of the live workflow.
+The ADF caller is included in `adf/pipeline/PL_SEND_EMAIL.json`. The [workflow designer screenshot](../screenshots/logic-app-workflow.webp) shows the HTTP trigger, Create HTML table, Compose and Gmail Send email (V2) actions. A [received status email](../screenshots/daily-status-email.webp) shows a dynamic HTML audit summary linked to the master run. This folder provides the matching request contract and reference designer instructions; a sanitized deployed JSON definition has not yet been supplied.
 
 ## Build the reference workflow
 

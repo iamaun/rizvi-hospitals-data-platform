@@ -1,6 +1,6 @@
 # Execution evidence
 
-Seven owner-supplied screenshots were added on **2 December 2026**: four ADF execution captures and three Databricks consumption captures. The master pipeline run ID is visible; the consumption captures have not been tied to that run.
+Thirteen owner-supplied screenshots were added on **2 December 2026**: four ADF execution captures, an Azure SQL audit result, a received status email, a Logic Apps workflow, four dashboard pages and two Genie interfaces. The audit query and email use the same master run ID shown in ADF Monitor. Dashboard and Genie captures have not been independently tied to that run.
 
 ## Successful master pipeline run
 
@@ -15,7 +15,7 @@ Azure Data Factory Monitor shows **PL_MASTER** succeeded in `adf-rizvi-hospitals
 | Silver to Gold | 1m 45s |
 | Send Email | 32s |
 
-The displayed run starts are dated 2 December 2026. The UI timezone is not shown, so no timezone conversion is inferred. Successful execution of Send Email establishes the ADF call outcome; the actual email content and delivery still need their own screenshot.
+The displayed run starts are dated 2 December 2026. The UI timezone is not shown, so no timezone conversion is inferred. The received status email and its matching run ID are shown below.
 
 ## Source-to-Silver child pipeline
 
@@ -33,6 +33,39 @@ This additional canvas view shows the Lookup-to-ForEach structure. The red depen
 
 The breadcrumb continues from PL_MASTER through PL_SOURCE_TO_SILVER_MAIN to **PL_SourcetoSilverInner**. The canvas shows successful table-detail lookup, start-time variable, load-type check, source Switch, Landing to Bronze notebook, Bronze to Silver notebook, success-audit update and watermark-update condition. The screenshot does not show the table parameter, source/target row counts or watermark values, so incremental correctness still needs before/after evidence.
 
+## Audit log for the master run
+
+![Azure SQL audit rows filtered by the master pipeline run ID](audit-log.webp)
+
+The query filters `ctrl.audit_log` using **`f22b54e4-83bf-4d3b-9060-1100236ee27b`**, matching the ADF Monitor screenshot. The result reports **8 rows**, all with **SUCCESS**: five SOURCE_TO_SILVER records and three SILVER_TO_GOLD records.
+
+| table_id | Stage | Displayed records_written |
+| --- | --- | --- |
+| 1 | SOURCE_TO_SILVER | 51 |
+| 2 | SOURCE_TO_SILVER | 502 |
+| 3 | SOURCE_TO_SILVER | 0 |
+| 4 | SOURCE_TO_SILVER | 0 |
+| 5 | SOURCE_TO_SILVER | 30 |
+| 6 | SILVER_TO_GOLD | 5,003 |
+| 7 | SILVER_TO_GOLD | 6,711 |
+| 8 | SILVER_TO_GOLD | 78 |
+
+These are the audit field values for this run. In the current Silver notebook, the returned value represents processed input rows; it is not a complete target-table size or independently reconciled inserted/updated count. Zero-count records should be interpreted with their load strategy and source state. The screenshot does not show the table_config mapping, so entity names are not inferred from table IDs here.
+
+## Delivered run-status email
+
+![Received Rizvi Hospitals success email with audit summary](daily-status-email.webp)
+
+The received message has subject **DEV| SUCCESS | RIZVI HOSPITALS MASTER RUN** and a rendered HTML audit table. Its visible rows contain the same master run ID and values as the Azure SQL capture. Seven rows are visible in the image; the bottom of the message is cropped.
+
+This demonstrates receipt of a dynamic status email for this run. A daily trigger screenshot is still needed to document recurring scheduling.
+
+## Logic Apps workflow
+
+![RizviHospital Logic Apps workflow designer](logic-app-workflow.webp)
+
+The designer for **RizviHospital-logic-apps** shows **When an HTTP request is received → Create HTML table → Compose → Send email (V2)** using the Gmail connector. The screenshot documents the workflow structure; a sanitized workflow JSON export is still pending.
+
 ## Dashboard executive overview
 
 ![Rizvi Hospitals Clinical Lab Analytics executive overview](dashboard-overview.webp)
@@ -40,6 +73,26 @@ The breadcrumb continues from PL_MASTER through PL_SOURCE_TO_SILVER_MAIN to **PL
 The screenshot shows the **Rizvi Hospitals – Clinical Lab Analytics** dashboard, with Executive Overview, Hospital Performance, Lab Test Trends and Patient Insights tabs. Only Executive Overview is open. Its displayed KPIs are 5,003 patients, 8,248 lab tests, 50 hospitals, 22.2% abnormal rate, 8.3% critical rate and 13.2% patients with a critical result. The displayed source is `rizvihospitals_tables.gold`. Charts show test volume by test type and patients by worst result.
 
 This is a dashboard view in the editor/draft context; it is not a public dashboard export or a query reconciliation result.
+
+## Dashboard: Hospital Performance
+
+![Rizvi Hospitals Hospital Performance dashboard page](dashboard-hospital-performance.webp)
+
+The page shows Hospital, Date Range and Weekday/Weekend filters, 8,248 lab tests, 1.23 average tests per active hospital-day, 22.2% abnormal rate and 8.3% critical rate. Visible charts include weekly test volume and critical results, hospitals ranked by abnormal rate, and test volume versus critical rate.
+
+## Dashboard: Lab Test Trends
+
+![Rizvi Hospitals Lab Test Trends dashboard page](dashboard-lab-trends.webp)
+
+The page shows Test, Year and Quarter filters, 8,248 lab tests, 69.5% normal rate, 22.2% abnormal rate and 8.3% critical rate. Charts include monthly abnormal rates by test, result distribution and critical rate by test.
+
+## Dashboard: Patient Insights
+
+![Rizvi Hospitals Patient Insights dashboard page](dashboard-patient-insights.webp)
+
+The page shows Gender, Age Band, State and Insurance Provider filters. Displayed KPIs are 5,003 patients, average age 41.5, average tests per patient 1.65 and 661 patients with a critical result. Visible charts include risk tier by age, gender mix, state counts and insurer comparisons.
+
+The three additional page captures show **Edit draft** in the header, unlike the earlier Executive Overview draft/editor capture. They document the displayed dashboard views, not a public dashboard URL or dataset query export.
 
 ## Genie Agent answer
 
@@ -63,17 +116,11 @@ Displayed counts are evidence of what the interfaces showed, not measurements of
 
 | Filename | What to capture | Priority |
 | --- | --- | --- |
-| audit-log.png | ctrl.audit_log rows for that same master run, with table/stage/status/counts | High |
 | watermark-before-after.png | Watermark values before and after a successful incremental patient load | High |
 | patient-merge.png | One synthetic patient key before/after an update, unchanged key count and preserved insert timestamp | High |
 | gold-table-preview.png | The three Gold table names and SQL count results from the same snapshot | High |
-| daily-status-email.png | Actual dynamic email with subject, run summary and table statuses | High |
 | unity-catalog.png | Catalog/schema tree, Bronze/Silver/Gold tables and landing volume | High |
 | genie-generated-sql.png | Expanded Show code for the supplied question, plus matching direct SQL result | High |
 | daily-trigger.png | Daily ADF trigger schedule, timezone and started state | Useful |
-| logic-app-workflow.png | HTTP trigger → HTML table/Compose → send-email workflow | Useful |
-| dashboard-hospital-performance.png | Hospital Performance dashboard page | Useful |
-| dashboard-lab-trends.png | Lab Test Trends dashboard page | Useful |
-| dashboard-patient-insights.png | Patient Insights dashboard page | Useful |
 
 Show only synthetic data and remove credentials or signed callback URLs before adding future captures. Use the same master run and Gold snapshot where possible so the evidence connects from ingestion to reporting.

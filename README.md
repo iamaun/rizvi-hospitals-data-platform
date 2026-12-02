@@ -18,7 +18,7 @@ The goal is to bring patient, hospital, insurance and laboratory information int
 | Notifications | ADF builds a run-status payload for Logic Apps email summaries after pipeline completion |
 | Consumption | Databricks AI/BI dashboards, Genie Agents and Genie ONE for visual and natural-language exploration |
 
-**Scope:** a learning and portfolio implementation using synthetic healthcare data. Pipeline and notebook code is included. Successful master and child pipeline runs, the dashboard, Genie Agent and Genie ONE are shown in the [execution evidence](screenshots/README.md). The master run shows both source branches, Gold processing and the email pipeline call succeeded. The actual delivered email and workflow export are still to be added. The analytics folder supplies reproducible queries and setup instructions. Newly supplied setup scripts and email examples are reference implementations, not exports of live Azure resources.
+**Scope:** a learning and portfolio implementation using synthetic healthcare data. Pipeline and notebook code is included. Successful master and child pipeline runs, the dashboard, Genie Agent and Genie ONE are shown in the [execution evidence](screenshots/README.md). The master run shows both source branches, Gold processing and the email pipeline call succeeded. An audit query and received HTML status email are linked to the same master run ID. Logic Apps workflow and all four dashboard pages are shown; a sanitized workflow export is still pending. The analytics folder supplies reproducible queries and setup instructions. Newly supplied setup scripts and email examples are reference implementations, not exports of live Azure resources.
 
 ## Screenshots from the implementation
 
@@ -28,7 +28,7 @@ ADF Monitor shows a successful master run with both source-to-silver branches, S
 
 [![Rizvi Hospitals dashboard executive overview](screenshots/dashboard-overview.webp)](screenshots/dashboard-overview.webp)
 
-The dashboard capture displays 50 hospitals, 5,003 patients and 8,248 lab tests. These are displayed snapshot values, separate from the tiny repository fixture. See the [evidence gallery](screenshots/README.md) for Genie Agent and Genie ONE answers and verification notes.
+The dashboard capture displays 50 hospitals, 5,003 patients and 8,248 lab tests. The gallery also includes Hospital Performance, Lab Test Trends and Patient Insights, plus the [matching audit log and delivered status email](screenshots/README.md#audit-log-for-the-master-run). These are displayed snapshot values, separate from the tiny repository fixture. See the [evidence gallery](screenshots/README.md) for Genie Agent and Genie ONE answers and verification notes.
 
 ## Data and reporting
 
@@ -60,7 +60,7 @@ The calendar dimension supports consistent date attributes. Gold uses joins, CTE
 | [`analytics/`](analytics/README.md) | Dashboard queries, layout and Genie instructions |
 | [`mappings/`](mappings/README.md) | Source-to-target workbook and summary |
 | [`validation/`](validation/README.md) | Reconciliation queries and execution scenarios |
-| [`screenshots/`](screenshots/README.md) | Successful pipeline runs, dashboard and Genie gallery, plus remaining evidence checklist |
+| [`screenshots/`](screenshots/README.md) | Pipeline runs, matching audit/email, Logic Apps, four dashboard pages and Genie evidence |
 | [`docs/`](docs/README.md) | Setup, architecture, walkthrough and troubleshooting |
 
 ## Run it
