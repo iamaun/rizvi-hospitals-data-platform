@@ -112,15 +112,5 @@ The dashboard displays **5,003** patients while the Genie Agent response describ
 
 Displayed counts are evidence of what the interfaces showed, not measurements of ingestion throughput. They are separate from the small synthetic fixture included in `data/sample/`.
 
-## Evidence still needed
-
-| Filename | What to capture | Priority |
-| --- | --- | --- |
-| watermark-before-after.png | Watermark values before and after a successful incremental patient load | High |
-| patient-merge.png | One synthetic patient key before/after an update, unchanged key count and preserved insert timestamp | High |
-| gold-table-preview.png | The three Gold table names and SQL count results from the same snapshot | High |
-| unity-catalog.png | Catalog/schema tree, Bronze/Silver/Gold tables and landing volume | High |
-| genie-generated-sql.png | Expanded Show code for the supplied question, plus matching direct SQL result | High |
-| daily-trigger.png | Daily ADF trigger schedule, timezone and started state | Useful |
 
 Show only synthetic data and remove credentials or signed callback URLs before adding future captures. Use the same master run and Gold snapshot where possible so the evidence connects from ingestion to reporting.
