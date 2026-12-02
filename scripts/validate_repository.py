@@ -81,7 +81,7 @@ for path, obj in json_objects.items():
                       f'{path.name}: missing notebook target {target}')
 
 for path in ROOT.rglob('*'):
-    if not path.is_file() or '.git' in path.parts or path.suffix == '.xlsx':
+    if not path.is_file() or '.git' in path.parts or path.suffix.lower() in {'.xlsx', '.webp', '.png', '.jpg', '.jpeg'}:
         continue
     text = path.read_text()
     check(not re.search(r'[?&]sig=[A-Za-z0-9_%+/-]{8,}', text),

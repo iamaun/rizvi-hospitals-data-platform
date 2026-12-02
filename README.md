@@ -18,7 +18,13 @@ The goal is to bring patient, hospital, insurance and laboratory information int
 | Notifications | ADF builds a run-status payload for Logic Apps email summaries after pipeline completion |
 | Consumption | Databricks AI/BI dashboards, Genie Agents and Genie ONE for visual and natural-language exploration |
 
-**Scope:** a learning and portfolio implementation using synthetic healthcare data. Pipeline and notebook code is included. Dashboard, Genie and daily email use are owner-reported; workspace exports and execution screenshots are not yet included. The analytics folder supplies reproducible queries and setup instructions. Newly supplied setup scripts and email examples are reference implementations, not exports of live Azure resources.
+**Scope:** a learning and portfolio implementation using synthetic healthcare data. Pipeline and notebook code is included. Dashboard, Genie Agent and Genie ONE screenshots are included in the [execution evidence](screenshots/README.md). Daily email use remains owner-reported; workflow exports and pipeline-run evidence are still to be added. The analytics folder supplies reproducible queries and setup instructions. Newly supplied setup scripts and email examples are reference implementations, not exports of live Azure resources.
+
+## Screenshots from the implementation
+
+[![Rizvi Hospitals dashboard executive overview](screenshots/dashboard-overview.webp)](screenshots/dashboard-overview.webp)
+
+The dashboard capture displays 50 hospitals, 5,003 patients and 8,248 lab tests. These are displayed snapshot values, separate from the tiny repository fixture. See the [evidence gallery](screenshots/README.md) for Genie Agent and Genie ONE answers and verification notes.
 
 ## Data and reporting
 
@@ -50,7 +56,7 @@ The calendar dimension supports consistent date attributes. Gold uses joins, CTE
 | [`analytics/`](analytics/README.md) | Dashboard queries, layout and Genie instructions |
 | [`mappings/`](mappings/README.md) | Source-to-target workbook and summary |
 | [`validation/`](validation/README.md) | Reconciliation queries and execution scenarios |
-| [`screenshots/`](screenshots/README.md) | Evidence checklist; no tutorial screenshots represented as personal results |
+| [`screenshots/`](screenshots/README.md) | Dashboard and Genie screenshot gallery, plus remaining evidence checklist |
 | [`docs/`](docs/README.md) | Setup, architecture, walkthrough and troubleshooting |
 
 ## Run it

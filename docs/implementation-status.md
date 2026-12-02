@@ -10,7 +10,7 @@
 | Synthetic data | Tiny deterministic fixture | New reproduction aid; not the owner's historical processed volume |
 | Logic Apps | Caller, JSON contract and setup instructions | Owner reports daily email; live Logic App export and email screenshot still needed |
 | Daily scheduling | Setup instructions | No trigger export in the source main tree |
-| Dashboards and Genie | Query pack, layout and example instructions | Owner reports completion; original workspace exports/screenshots still needed |
+| Dashboards and Genie | Query pack, layout, instructions and three owner-supplied screenshots | Dashboard executive overview, Genie Agent answer/chart and Genie ONE answer/chart are visible; workspace exports, generated SQL and reconciled counts remain to be added |
 | Validation | Structural checker and cloud validation queries/scenarios | Local checks can run; cloud results must be recorded separately |
 
-The owner's reported implementation includes dashboards, Genie Agents and Genie ONE. Their absence as exports does not establish that they were not built; it limits what a reader can verify from GitHub today.
+The three consumption screenshots were supplied on 2 December 2026 and are linked in the [evidence gallery](../screenshots/README.md). They show the interfaces and displayed outputs; they do not independently establish end-to-end ingestion success or correctness of generated SQL.

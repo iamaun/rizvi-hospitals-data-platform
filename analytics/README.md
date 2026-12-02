@@ -1,6 +1,6 @@
 # Consumption: dashboards, Genie Agents and Genie ONE
 
-The owner reports building these consumption interfaces. The original workspace exports and screenshots have not been supplied to this consolidated repository. The SQL and setup notes here are a reference pack for reproducing the consumption layer against the three included Gold tables.
+The [evidence gallery](../screenshots/README.md) includes owner-supplied screenshots of the Rizvi Hospitals dashboard executive overview, a Genie Agent answer/chart and a Genie ONE answer/chart. Original workspace exports and generated SQL captures have not yet been supplied. The SQL and setup notes here are a reference pack for reproducing the consumption layer against the three included Gold tables.
 
 ## AI/BI dashboard layout
 
@@ -30,4 +30,4 @@ Validate answers using the SQL query pack. Example questions: Which state has th
 
 Where the workspace provides Genie ONE, connect the governed Gold datasets and existing Genie context using the workspace's available configuration. Verify answers and access boundaries with the same benchmark questions. Workspace availability and UI can differ; these files do not provision or impersonate a deployed Genie ONE interface.
 
-Add your own sanitized dashboard export and screenshots here when available, with export date and source table names. No tutorial output is represented as a personal result.
+The three screenshots are kept in `screenshots/` and linked from the gallery. Add a sanitized dashboard export when available, with export date and source table names. Capture the generated SQL and compare it with direct SQL results before treating natural-language answers as reconciled.
