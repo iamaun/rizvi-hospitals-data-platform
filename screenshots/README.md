@@ -1,6 +1,37 @@
 # Execution evidence
 
-Three owner-supplied screenshots were added on **2 December 2026**. They show the Rizvi Hospitals Databricks consumption layer. Capture timestamps and associated pipeline run IDs were not supplied.
+Seven owner-supplied screenshots were added on **2 December 2026**: four ADF execution captures and three Databricks consumption captures. The master pipeline run ID is visible; the consumption captures have not been tied to that run.
+
+## Successful master pipeline run
+
+![Successful PL_MASTER run with its four child calls](master-pipeline-run.webp)
+
+Azure Data Factory Monitor shows **PL_MASTER** succeeded in `adf-rizvi-hospitals`, with master run ID **`f22b54e4-83bf-4d3b-9060-1100236ee27b`**. All four Execute Pipeline activities show **Succeeded**:
+
+| Activity | Displayed duration |
+| --- | --- |
+| Source to Silver ADLS CSV | 10m 1s |
+| Source to Silver Postgres | 10m 5s |
+| Silver to Gold | 1m 45s |
+| Send Email | 32s |
+
+The displayed run starts are dated 2 December 2026. The UI timezone is not shown, so no timezone conversion is inferred. Successful execution of Send Email establishes the ADF call outcome; the actual email content and delivery still need their own screenshot.
+
+## Source-to-Silver child pipeline
+
+![Successful source-to-silver lookup, ForEach and child executions](source-to-silver-main-run.webp)
+
+The breadcrumb links **PL_SOURCE_TO_SILVER_MAIN** to **PL_MASTER**. The activity list shows a successful source-table Lookup, successful ForEach, three successful audit-start Script activities and three successful inner-pipeline calls.
+
+![Source-to-silver successful orchestration canvas](source-to-silver-main-canvas.webp)
+
+This additional canvas view shows the Lookup-to-ForEach structure. The red dependency arrow represents the configured failure path; it does not mean that a failure occurred in this successful run.
+
+## Per-table inner pipeline
+
+![Successful inner ingestion, Bronze and Silver notebook execution](source-to-silver-inner-run.webp)
+
+The breadcrumb continues from PL_MASTER through PL_SOURCE_TO_SILVER_MAIN to **PL_SourcetoSilverInner**. The canvas shows successful table-detail lookup, start-time variable, load-type check, source Switch, Landing to Bronze notebook, Bronze to Silver notebook, success-audit update and watermark-update condition. The screenshot does not show the table parameter, source/target row counts or watermark values, so incremental correctness still needs before/after evidence.
 
 ## Dashboard executive overview
 
@@ -32,7 +63,6 @@ Displayed counts are evidence of what the interfaces showed, not measurements of
 
 | Filename | What to capture | Priority |
 | --- | --- | --- |
-| master-pipeline-run.png | ADF Monitor: completed PL_MASTER run, run ID, status and child activities | High |
 | audit-log.png | ctrl.audit_log rows for that same master run, with table/stage/status/counts | High |
 | watermark-before-after.png | Watermark values before and after a successful incremental patient load | High |
 | patient-merge.png | One synthetic patient key before/after an update, unchanged key count and preserved insert timestamp | High |
