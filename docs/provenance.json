@@ -1,0 +1,149 @@
+{
+  "project": "Rizvi Hospitals",
+  "assembled_on": "2026-12-02",
+  "purpose": "Sanitized consolidated portfolio snapshot",
+  "source_commits": {
+    "iamaun/RizviHospital_RepoAdf": "77b7f4660a83ea8ee7f5de678421002b1fc9e4d9",
+    "iamaun/RizviHospital_RepoAdb": "f689b28f70a6eec6cdde24a59216b284d45f3c49"
+  },
+  "files": [
+    {
+      "path": "adf/dataset/AzureSqlTable1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "dataset/AzureSqlTable1.json",
+      "source_blob_sha": "01ade8461c420d7b12757f06620649c20ee699d8"
+    },
+    {
+      "path": "adf/dataset/DS_ADLS_Parquet1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "dataset/DS_ADLS_Parquet1.json",
+      "source_blob_sha": "d18d5a034cba7bfeeef692e8b3ac25d2e51dff66"
+    },
+    {
+      "path": "adf/dataset/DS_Csv_Binary.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "dataset/DS_Csv_Binary.json",
+      "source_blob_sha": "68ae74ff36c77b301de2cb0af72ecbadffb595e8"
+    },
+    {
+      "path": "adf/dataset/DS_PostgreSqlTable1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "dataset/DS_PostgreSqlTable1.json",
+      "source_blob_sha": "4d9511d1804ba6f163a17e6215e9222aee3a36ce"
+    },
+    {
+      "path": "adf/factory/adf-rizvi-hospitals.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "factory/adf-rizvi-hospitals.json",
+      "source_blob_sha": "a36553ade675a09ca8a909f8cc64276abf06dd68"
+    },
+    {
+      "path": "adf/linkedService/LS_ADLS.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "linkedService/LS_ADLS.json",
+      "source_blob_sha": "5857311b19501bd1915cb2df28528b801944c523"
+    },
+    {
+      "path": "adf/linkedService/LS_AzureDatabricks1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "linkedService/LS_AzureDatabricks1.json",
+      "source_blob_sha": "d7e47c4b8fdd89071f319bacaa2c6b86e0241192"
+    },
+    {
+      "path": "adf/linkedService/LS_AzureKeyVault1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "linkedService/LS_AzureKeyVault1.json",
+      "source_blob_sha": "37ee6cc5519124b2ad3cf79067b05c2504775211"
+    },
+    {
+      "path": "adf/linkedService/LS_AzureSqlDatabase1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "linkedService/LS_AzureSqlDatabase1.json",
+      "source_blob_sha": "1f0fa8dc45ba05456ac3b345331ee312178da49a"
+    },
+    {
+      "path": "adf/linkedService/LS_PostgreSql1.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "linkedService/LS_PostgreSql1.json",
+      "source_blob_sha": "9e600d72bae912efc193e14b00b82c158d9e3520"
+    },
+    {
+      "path": "adf/pipeline/PL_MASTER.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "pipeline/PL_MASTER.json",
+      "source_blob_sha": "abc985fbc95c28d787d521f6bdb43ce7db7f5e32"
+    },
+    {
+      "path": "adf/pipeline/PL_SEND_EMAIL.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "pipeline/PL_SEND_EMAIL.json",
+      "source_blob_sha": "ba4794bc43a489236165498979810a04c9c644ed"
+    },
+    {
+      "path": "adf/pipeline/PL_SILVER_TO_GOLD.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "pipeline/PL_SILVER_TO_GOLD.json",
+      "source_blob_sha": "ebc5f2909d43039a30c9f8420919e179f457ae44"
+    },
+    {
+      "path": "adf/pipeline/PL_SOURCE_TO_SILVER_MAIN.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "pipeline/PL_SOURCE_TO_SILVER_MAIN.json",
+      "source_blob_sha": "5cf4c407120478cf05241d11cee2d1dfbb93271a"
+    },
+    {
+      "path": "adf/pipeline/PL_SourcetoSilverInner.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "pipeline/PL_SourcetoSilverInner.json",
+      "source_blob_sha": "604418e8d47fe972eb0ae478515a9a87ba430e42"
+    },
+    {
+      "path": "adf/publish_config.json",
+      "source_repository": "iamaun/RizviHospital_RepoAdf",
+      "source_path": "publish_config.json",
+      "source_blob_sha": "638df414cd075a95438e1bc6e3ce9eefd230755f"
+    },
+    {
+      "path": "adb/bronze_to_silver.ipynb",
+      "source_repository": "iamaun/RizviHospital_RepoAdb",
+      "source_path": "BRONZE _TO_SILVER.ipynb",
+      "source_blob_sha": "7f772573fd73ea0d7cda0e7c10d4686212116f8d"
+    },
+    {
+      "path": "adb/gold_hospital_daily_summary.ipynb",
+      "source_repository": "iamaun/RizviHospital_RepoAdb",
+      "source_path": "Gold/NB_hospital_daily_summary.ipynb",
+      "source_blob_sha": "79c76140c9cd644a04033aad71dc9b9c20517249"
+    },
+    {
+      "path": "adb/gold_lab_test_trends.ipynb",
+      "source_repository": "iamaun/RizviHospital_RepoAdb",
+      "source_path": "Gold/NB_lab_test_trends.ipynb",
+      "source_blob_sha": "31e3068be224b13b4eab8067fd5b9a9856aaeff9"
+    },
+    {
+      "path": "adb/gold_patient_360.ipynb",
+      "source_repository": "iamaun/RizviHospital_RepoAdb",
+      "source_path": "Gold/NB_patient_360.ipynb",
+      "source_blob_sha": "0047db2f5a02cf24c2071ff1ba2de4b0077e131e"
+    },
+    {
+      "path": "adb/prepare_calendar.ipynb",
+      "source_repository": "iamaun/RizviHospital_RepoAdb",
+      "source_path": "Prepare Calender Tabl.ipynb",
+      "source_blob_sha": "e1419570ab7aa6334cccbea946200eb8e92c86fc"
+    },
+    {
+      "path": "adb/landing_to_bronze.ipynb",
+      "source_repository": "iamaun/RizviHospital_RepoAdb",
+      "source_path": "landing_to_bronze.ipynb",
+      "source_blob_sha": "7c8b15c2729e27e8e91fc1f01d2b74b27609316c"
+    }
+  ],
+  "binary_mapping": {
+    "path": "mappings/sttm_silver_to_gold.xlsx",
+    "source_path": "Gold/sttm_silver_to_gold.xlsx",
+    "source_blob_sha": "698b4e2a4635c12c90ac797600e97243b0c09210",
+    "changes": "Branding and notebook names adapted; source mapping logic retained."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "LS_AzureSqlDatabase1",
+  "properties": {
+    "annotations": [],
+    "type": "AzureSqlDatabase",
+    "typeProperties": {
+      "server": "YOUR_SQL_SERVER.database.windows.net",
+      "database": "YOUR_METADATA_DATABASE",
+      "encrypt": "mandatory",
+      "trustServerCertificate": false,
+      "authenticationType": "SQL",
+      "userName": "YOUR_SQL_USER",
+      "password": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "LS_AzureKeyVault1",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "metadata-db-password"
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+Create HTML table / From:
+@triggerBody()?['status_table']
+
+Compose / Inputs (rename the HTML-table action to Create_HTML_table):
+@concat('<p>', triggerBody()?['body_header'], '</p>', replace(body('Create_HTML_table'), '<table>', '<table border="1" cellpadding="6" style="border-collapse:collapse">'), '<p>', triggerBody()?['body_footer'], '</p>')
+
+Send email / To:
+@triggerBody()?['email_receipients']
+
+Send email / Subject:
+@triggerBody()?['subject']
+
+Send email / HTML Body (rename Compose to Compose):
+@outputs('Compose')

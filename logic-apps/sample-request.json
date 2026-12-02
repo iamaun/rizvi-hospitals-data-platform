@@ -1,0 +1,13 @@
+{
+  "subject": "DEV | SUCCESS | RIZVI HOSPITALS MASTER RUN",
+  "email_receipients": "operator@example.com",
+  "body_header": "Rizvi Hospitals processing completed. This is a synthetic example payload.",
+  "body_footer": "Review the audit log for the full run details.",
+  "status_table": [{
+    "adf_run_id": "demo-run-not-a-cloud-result",
+    "table_id": 3,
+    "stage": "SOURCE_TO_SILVER",
+    "status": "SUCCESS",
+    "records_written": 3
+  }]
+}

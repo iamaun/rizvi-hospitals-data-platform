@@ -1,0 +1,4 @@
+patient_id,first_name,last_name,date_of_birth,gender,city,state,registered_hospital_id,insurance_provider_id,created_at,updated_at
+1001,Synthetic,Patient A,1990-01-15,Female,Kolkata,West Bengal,1,201,2026-01-01 00:00:00,2026-01-01 00:00:00
+1002,Synthetic,Patient B,1985-05-20,Male,Kolkata,West Bengal,1,202,2026-01-01 00:00:00,2026-01-01 00:00:00
+1003,Synthetic,Patient C,2000-09-10,Female,Hyderabad,Telangana,2,201,2026-01-01 00:00:00,2026-01-01 00:00:00

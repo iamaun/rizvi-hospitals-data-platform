@@ -1,0 +1,20 @@
+{
+  "name": "adf-rizvi-hospitals",
+  "properties": {
+    "globalParameters": {
+      "email_recipient": {
+        "type": "string",
+        "value": "operator@example.com"
+      },
+      "env": {
+        "type": "string",
+        "value": "DEV"
+      },
+      "logic_apps_url": {
+        "type": "string",
+        "value": "https://example.invalid/logic-app-callback"
+      }
+    }
+  },
+  "location": "centralindia"
+}

@@ -1,0 +1,5 @@
+lab_result_id,patient_id,hospital_id,doctor_id,test_name,result_value,result_unit,result_status,test_date,reported_at
+3001,1001,1,101,Glucose,90,mg/dL,Normal,2026-01-10,2026-01-10 09:00:00
+3002,1002,1,101,Glucose,130,mg/dL,Abnormal,2026-01-11,2026-01-11 09:00:00
+3003,1001,1,101,Glucose,150,mg/dL,Critical,2026-02-10,2026-02-10 09:00:00
+3004,1003,2,102,Glucose,85,mg/dL,Normal,2026-02-10,2026-02-10 09:00:00

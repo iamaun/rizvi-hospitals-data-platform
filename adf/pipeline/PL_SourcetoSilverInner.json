@@ -1,0 +1,481 @@
+{
+  "name": "PL_SourcetoSilverInner",
+  "properties": {
+    "activities": [
+      {
+        "name": "Read Table Deatils",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "select * from ctrl.table_config where table_id=@{pipeline().parameters.table_id}  ",
+              "type": "Expression"
+            },
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "dataset": {
+            "referenceName": "AzureSqlTable1",
+            "type": "DatasetReference"
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "Set start time",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "start_time",
+          "value": {
+            "value": "@formatDateTime(utcNow(),'yyyy-MM-dd_hh:mm:ss')",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Landing to Bronze",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "Check Source System",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebookPath": "/Shared/rizvi-hospitals-data-platform/adb/landing_to_bronze",
+          "baseParameters": {
+            "source_system": {
+              "value": "@activity('Read Table Deatils').output.firstRow.source_system",
+              "type": "Expression"
+            },
+            "table_name": {
+              "value": "@activity('Read Table Deatils').output.firstRow.bronze_table_name",
+              "type": "Expression"
+            },
+            "landing_timestamp": {
+              "value": "@variables('start_time')",
+              "type": "Expression"
+            },
+            "source_file_format": {
+              "value": "@coalesce(activity('Read Table Deatils').output.firstRow.source_file_format,'')",
+              "type": "Expression"
+            }
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_AzureDatabricks1",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "Bronze to Silver",
+        "type": "DatabricksNotebook",
+        "dependsOn": [
+          {
+            "activity": "Landing to Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebookPath": "/Shared/rizvi-hospitals-data-platform/adb/bronze_to_silver",
+          "baseParameters": {
+            "table_name": {
+              "value": "@activity('Read Table Deatils').output.firstRow.silver_table_name",
+              "type": "Expression"
+            },
+            "landing_timestamp": {
+              "value": "@variables('start_time')",
+              "type": "Expression"
+            },
+            "merge_keys": {
+              "value": "@coalesce(activity('Read Table Deatils').output.firstRow.merge_keys,'')",
+              "type": "Expression"
+            },
+            "load_type": {
+              "value": "@activity('Read Table Deatils').output.firstRow.load_type",
+              "type": "Expression"
+            }
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "LS_AzureDatabricks1",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "Update Success Status",
+        "type": "Script",
+        "dependsOn": [
+          {
+            "activity": "Bronze to Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "linkedServiceName": {
+          "referenceName": "LS_AzureSqlDatabase1",
+          "type": "LinkedServiceReference"
+        },
+        "typeProperties": {
+          "scripts": [
+            {
+              "type": "Query",
+              "text": {
+                "value": "UPDATE ctrl.audit_log\nSET status='SUCCESS', end_time =SYSUTCDATETIME(), records_written=@{activity('Bronze to Silver').output.runOutput}\nWHERE adf_run_id='@{pipeline().parameters.adf_run_id}' and table_id=@{pipeline().parameters.table_id};",
+                "type": "Expression"
+              }
+            }
+          ],
+          "scriptBlockExecutionTimeout": "02:00:00"
+        }
+      },
+      {
+        "name": "CHECK LOAD TYPE",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Read Table Deatils",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Set start time",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "userProperties": [],
+        "typeProperties": {
+          "expression": {
+            "value": "@not(equals(activity('Read Table Deatils').output.firstRow.load_type, 'FULL'))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Read Watermark",
+              "type": "Lookup",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "userProperties": [],
+              "typeProperties": {
+                "source": {
+                  "type": "AzureSqlSource",
+                  "sqlReaderQuery": {
+                    "value": "select watermark_value from ctrl.watermark where table_id=@{pipeline().parameters.table_id}",
+                    "type": "Expression"
+                  },
+                  "queryTimeout": "02:00:00",
+                  "partitionOption": "None"
+                },
+                "dataset": {
+                  "referenceName": "AzureSqlTable1",
+                  "type": "DatasetReference"
+                }
+              }
+            },
+            {
+              "name": "Store watermark value",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "Read Watermark",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "userProperties": [],
+              "typeProperties": {
+                "variableName": "watermark_value",
+                "value": {
+                  "value": "@activity('Read Watermark').output.firstRow.watermark_value",
+                  "type": "Expression"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Checking Load Type and Update Wayermark",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Bronze to Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "userProperties": [],
+        "typeProperties": {
+          "expression": {
+            "value": "@not(equals(activity('Read Table Deatils').output.firstRow.load_type, 'FULL'))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Update Watermark",
+              "type": "Script",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "userProperties": [],
+              "linkedServiceName": {
+                "referenceName": "LS_AzureSqlDatabase1",
+                "type": "LinkedServiceReference"
+              },
+              "typeProperties": {
+                "scripts": [
+                  {
+                    "type": "Query",
+                    "text": {
+                      "value": "update ctrl.watermark set watermark_value=SYSUTCDATETIME()\nWHERE table_id=@{pipeline().parameters.table_id}\n",
+                      "type": "Expression"
+                    }
+                  }
+                ],
+                "scriptBlockExecutionTimeout": "02:00:00"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Check Source System",
+        "type": "Switch",
+        "dependsOn": [
+          {
+            "activity": "CHECK LOAD TYPE",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "userProperties": [],
+        "typeProperties": {
+          "on": {
+            "value": "@activity('Read Table Deatils').output.firstRow.source_system",
+            "type": "Expression"
+          },
+          "cases": [
+            {
+              "value": "neon_postgres",
+              "activities": [
+                {
+                  "name": "SourceToLanding Ingetion",
+                  "type": "Copy",
+                  "dependsOn": [],
+                  "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                  },
+                  "userProperties": [],
+                  "typeProperties": {
+                    "source": {
+                      "type": "PostgreSqlV2Source",
+                      "query": {
+                        "value": "SELECT * FROM PUBLIC.@{activity('Read Table Deatils').output.firstRow.source_table_name}\n@{\n    if(equals(activity('Read Table Deatils').output.firstRow.load_type,'FULL'),'', concat('WHERE ' ,activity('Read Table Deatils').output.firstRow.watermark_column, '> ','''',variables('watermark_value'),''''))\n}\n\n",
+                        "type": "Expression"
+                      },
+                      "queryTimeout": "02:00:00"
+                    },
+                    "sink": {
+                      "type": "ParquetSink",
+                      "storeSettings": {
+                        "type": "AzureBlobFSWriteSettings"
+                      },
+                      "formatSettings": {
+                        "type": "ParquetWriteSettings"
+                      }
+                    },
+                    "enableStaging": false,
+                    "translator": {
+                      "type": "TabularTranslator",
+                      "typeConversion": true,
+                      "typeConversionSettings": {
+                        "allowDataTruncation": true,
+                        "treatBooleanAsNumber": false
+                      }
+                    }
+                  },
+                  "inputs": [
+                    {
+                      "referenceName": "DS_PostgreSqlTable1",
+                      "type": "DatasetReference"
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "referenceName": "DS_ADLS_Parquet1",
+                      "type": "DatasetReference",
+                      "parameters": {
+                        "container": "landing",
+                        "folder": {
+                          "value": "@concat(\n    activity('Read Table Deatils').output.firstRow.source_system,\n    '/',activity('Read Table Deatils').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+                          "type": "Expression"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "value": "adls_csv",
+              "activities": [
+                {
+                  "name": "Ingest CSV from Source to Landing",
+                  "type": "Copy",
+                  "dependsOn": [],
+                  "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                  },
+                  "userProperties": [],
+                  "typeProperties": {
+                    "source": {
+                      "type": "BinarySource",
+                      "storeSettings": {
+                        "type": "AzureBlobFSReadSettings",
+                        "recursive": false,
+                        "modifiedDatetimeStart": {
+                          "value": "@variables('watermark_value')",
+                          "type": "Expression"
+                        },
+                        "deleteFilesAfterCompletion": false
+                      },
+                      "formatSettings": {
+                        "type": "BinaryReadSettings"
+                      }
+                    },
+                    "sink": {
+                      "type": "BinarySink",
+                      "storeSettings": {
+                        "type": "AzureBlobFSWriteSettings"
+                      }
+                    },
+                    "enableStaging": false
+                  },
+                  "inputs": [
+                    {
+                      "referenceName": "DS_Csv_Binary",
+                      "type": "DatasetReference",
+                      "parameters": {
+                        "folder": {
+                          "value": "@activity('Read Table Deatils').output.firstRow.source_path",
+                          "type": "Expression"
+                        },
+                        "container": "source"
+                      }
+                    }
+                  ],
+                  "outputs": [
+                    {
+                      "referenceName": "DS_Csv_Binary",
+                      "type": "DatasetReference",
+                      "parameters": {
+                        "folder": {
+                          "value": "@concat(\n    activity('Read Table Deatils').output.firstRow.source_system,\n    '/',activity('Read Table Deatils').output.firstRow.source_table_name,\n    '/',\n    variables('start_time')\n)",
+                          "type": "Expression"
+                        },
+                        "container": "landing"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "parameters": {
+      "table_id": {
+        "type": "string",
+        "defaultValue": "1"
+      },
+      "adf_run_id": {
+        "type": "string",
+        "defaultValue": ""
+      }
+    },
+    "variables": {
+      "start_time": {
+        "type": "String"
+      },
+      "watermark_value": {
+        "type": "String"
+      }
+    },
+    "annotations": []
+  }
+}

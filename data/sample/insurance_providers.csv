@@ -1,0 +1,3 @@
+insurance_provider_id,provider_name,provider_type,contact_email,coverage_region
+201,Demo Coverage A,Private,provider-a@example.com,East
+202,Demo Coverage B,Public,provider-b@example.com,National

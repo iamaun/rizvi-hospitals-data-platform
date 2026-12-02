@@ -1,0 +1,15 @@
+{
+  "project": "Rizvi Hospitals",
+  "storage_account": "YOUR_STORAGE_ACCOUNT",
+  "source_container": "source",
+  "landing_container": "landing",
+  "tables_catalog": "rizvihospitals_tables",
+  "landing_catalog": "adbrizvihospital",
+  "landing_schema": "landing",
+  "landing_volume": "landing_volume",
+  "notebook_base_path": "/Shared/rizvi-hospitals-data-platform/adb",
+  "metadata_database": "YOUR_METADATA_DATABASE",
+  "key_vault": "YOUR_KEY_VAULT",
+  "email_recipient": "operator@example.com",
+  "environment": "DEV"
+}

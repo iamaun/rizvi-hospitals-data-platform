@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.databrickscfg
+.databricks/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+local-config.json
+exports/private/
+data/raw/
+data/output/
+*.log

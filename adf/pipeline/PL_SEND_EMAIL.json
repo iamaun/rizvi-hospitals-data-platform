@@ -1,0 +1,215 @@
+{
+  "name": "PL_SEND_EMAIL",
+  "properties": {
+    "activities": [
+      {
+        "name": "Read all Tables Status",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT * FROM ctrl.audit_log WHERE adf_run_id ='@{pipeline().parameters.adf_run_id}'",
+              "type": "Expression"
+            },
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "dataset": {
+            "referenceName": "AzureSqlTable1",
+            "type": "DatasetReference"
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "Prepare Email Body Header",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "body_header",
+          "value": "Ingestion and Transformation process for Rizvi Hospitals Project has been completed and below is the status-"
+        }
+      },
+      {
+        "name": "Prepare Email Body Footer",
+        "description": "For any support please reach out to -support@example.com",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "body_footer",
+          "value": "for any support reach out to support@example.com"
+        }
+      },
+      {
+        "name": "Prepare Email Subject",
+        "description": "For any support please reach out to -support@example.com",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "Check overall failed count",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "email_subject",
+          "value": {
+            "value": "@{pipeline().globalParameters.env}| @{if(greater(activity('Check overall failed count').output.firstRow.Count,0),'FAILED','SUCCESS')} | RIZVI HOSPITALS MASTER RUN",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Check overall failed count",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT COUNT(*) AS Count FROM ctrl.audit_log WHERE adf_run_id ='@{pipeline().parameters.adf_run_id}'\nand STATUS != 'SUCCESS'",
+              "type": "Expression"
+            },
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "dataset": {
+            "referenceName": "AzureSqlTable1",
+            "type": "DatasetReference"
+          }
+        }
+      },
+      {
+        "name": "Prepare Logic apps body",
+        "type": "SetVariable",
+        "dependsOn": [
+          {
+            "activity": "Prepare Email Body Header",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Prepare Email Body Footer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Read all Tables Status",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Prepare Email Subject",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "logic_apps_body",
+          "value": {
+            "value": "{\n  \"subject\": \"@{variables('email_subject')}\",\n  \"email_receipients\": \"@{pipeline().globalParameters.email_recipient}\",\n  \"body_header\": \"@{variables('body_header')}\",\n  \"body_footer\": \"@{variables('body_footer')}\",\n  \"status_table\": @{activity('Read all Tables Status').output.value}\n}",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Send Email",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "Prepare Logic apps body",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": true,
+          "secureInput": true
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "url": {
+            "value": "@pipeline().globalParameters.logic_apps_url",
+            "type": "Expression"
+          },
+          "body": {
+            "value": "@variables('logic_apps_body')",
+            "type": "Expression"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "adf_run_id": {
+        "type": "string",
+        "defaultValue": ""
+      }
+    },
+    "variables": {
+      "body_header": {
+        "type": "String"
+      },
+      "email_subject": {
+        "type": "String"
+      },
+      "logic_apps_body": {
+        "type": "String"
+      },
+      "body_footer": {
+        "type": "String"
+      }
+    },
+    "annotations": []
+  }
+}

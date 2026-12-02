@@ -1,0 +1,24 @@
+{
+  "name": "LS_PostgreSql1",
+  "properties": {
+    "annotations": [],
+    "type": "PostgreSqlV2",
+    "typeProperties": {
+      "server": "YOUR_POSTGRES_HOST",
+      "port": 5432,
+      "database": "neondb",
+      "username": "YOUR_POSTGRES_USER",
+      "password": {
+        "type": "AzureKeyVaultSecret",
+        "store": {
+          "referenceName": "LS_AzureKeyVault1",
+          "type": "LinkedServiceReference"
+        },
+        "secretName": "postgres-password"
+      },
+      "sslMode": 2,
+      "authenticationType": "Basic"
+    }
+  },
+  "type": "Microsoft.DataFactory/factories/linkedservices"
+}
